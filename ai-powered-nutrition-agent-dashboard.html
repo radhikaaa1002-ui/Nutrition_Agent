@@ -1,0 +1,744 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NutriAgent — AI-Powered Nutrition Platform</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    color: #1f2328;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 32px; height: 32px;
+    background: #3b82d4;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: #57606a; font-size: 14px; }
+  .nav-links a:hover { color: #3b82d4; }
+  .nav-cta {
+    background: #3b82d4; color: #fff;
+    border: none; border-radius: 6px;
+    padding: 7px 18px; font-size: 14px; cursor: pointer;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 72px 32px 64px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #e8f0fb;
+    color: #3b82d4;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 680px;
+    margin: 0 auto 16px;
+    color: #1f2328;
+  }
+  .hero h1 span { color: #3b82d4; }
+  .hero p {
+    max-width: 560px;
+    margin: 0 auto 32px;
+    color: #57606a;
+    font-size: 16px;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: #3b82d4; color: #fff;
+    border: none; border-radius: 6px;
+    padding: 11px 24px; font-size: 15px; cursor: pointer; font-weight: 600;
+  }
+  .btn-outline {
+    background: transparent; color: #3b82d4;
+    border: 1.5px solid #3b82d4; border-radius: 6px;
+    padding: 11px 24px; font-size: 15px; cursor: pointer; font-weight: 600;
+  }
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center;
+    margin-top: 48px; flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 28px; font-weight: 800; color: #3b82d4; }
+  .hero-stat .lbl { font-size: 13px; color: #57606a; }
+
+  /* ── SECTION WRAPPER ── */
+  .section { max-width: 960px; margin: 0 auto; padding: 60px 24px; }
+  .section-title {
+    font-size: 26px; font-weight: 700; margin-bottom: 8px; color: #1f2328;
+  }
+  .section-sub { color: #57606a; margin-bottom: 36px; font-size: 15px; }
+  .divider { border: none; border-top: 1px solid #e5e7eb; margin: 0; }
+
+  /* ── AGENTS GRID ── */
+  .agents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+  }
+  .agent-card {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 22px 18px;
+  }
+  .agent-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .agent-icon svg { width: 20px; height: 20px; }
+  .agent-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .agent-card p { font-size: 13px; color: #57606a; line-height: 1.5; }
+  .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .feature-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px 20px;
+    background: #fff;
+  }
+  .feature-card .feat-num {
+    font-size: 11px; font-weight: 700; color: #3b82d4;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .feature-card p { font-size: 13px; color: #57606a; line-height: 1.55; }
+
+  /* ── DASHBOARD MOCK ── */
+  .dashboard-mock {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f7f8fa;
+  }
+  .dash-header {
+    background: #1f2328;
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dash-body {
+    padding: 24px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  @media(max-width:600px){ .dash-body { grid-template-columns: 1fr 1fr; } }
+  .dash-metric {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .dash-metric .metric-label { font-size: 12px; color: #57606a; margin-bottom: 6px; }
+  .dash-metric .metric-val { font-size: 22px; font-weight: 800; color: #1f2328; }
+  .dash-metric .metric-sub { font-size: 11px; color: #57606a; margin-top: 2px; }
+  .progress-bar-wrap { margin-top: 8px; background: #e5e7eb; border-radius: 4px; height: 6px; }
+  .progress-bar { height: 6px; border-radius: 4px; }
+
+  /* BAR CHART */
+  .bar-chart-section {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    grid-column: span 2;
+  }
+  @media(max-width:600px){ .bar-chart-section { grid-column: span 2; } }
+  .bar-chart-section .chart-title { font-size: 12px; font-weight: 700; margin-bottom: 12px; color: #1f2328; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 80px; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+  .bar { width: 100%; border-radius: 4px 4px 0 0; }
+  .bar-lbl { font-size: 10px; color: #57606a; }
+
+  /* DONUT */
+  .donut-section {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .donut-section .chart-title { font-size: 12px; font-weight: 700; margin-bottom: 10px; color: #1f2328; align-self: flex-start; }
+  .donut-legend { width: 100%; margin-top: 10px; }
+  .donut-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #57606a; margin-bottom: 4px; }
+  .donut-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── TECH STACK ── */
+  .tech-stack {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;
+  }
+  .tech-pill {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2328;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tech-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-diagram {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 28px 20px;
+    overflow-x: auto;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: nowrap;
+    min-width: 600px;
+  }
+  .flow-node {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 110px;
+  }
+  .flow-node.accent { border-color: #3b82d4; background: #e8f0fb; color: #3b82d4; }
+  .flow-node.purple { border-color: #7c5cd8; background: #f3f0fd; color: #7c5cd8; }
+  .flow-node.green { border-color: #22863a; background: #f0faf2; color: #22863a; }
+  .flow-node.orange { border-color: #d97706; background: #fffbeb; color: #d97706; }
+  .flow-arrow {
+    flex-shrink: 0;
+    width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #57606a;
+    font-size: 18px;
+  }
+  .flow-sub { font-size: 11px; color: #57606a; margin-top: 3px; font-weight: 400; }
+
+  /* ── MEAL LOG ── */
+  .meal-log-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .meal-log-table th {
+    background: #f7f8fa;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 12px;
+    font-weight: 700;
+    color: #57606a;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .meal-log-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f1f3;
+    color: #1f2328;
+  }
+  .meal-log-table tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .badge-green { background: #f0faf2; color: #22863a; }
+  .badge-orange { background: #fffbeb; color: #d97706; }
+  .badge-blue { background: #e8f0fb; color: #3b82d4; }
+  .badge-red { background: #fff0f0; color: #d94040; }
+
+  /* ── USE CASES ── */
+  .usecases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .uc-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fff;
+  }
+  .uc-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .uc-card p { font-size: 13px; color: #57606a; }
+  .uc-tag {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 10px;
+    display: inline-block; margin-bottom: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #57606a;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <svg><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path></svg>
+    </div>
+    NutriAgent
+  </a>
+  <ul class="nav-links">
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#techstack">Tech Stack</a></li>
+  </ul>
+  <button class="nav-cta">Get Started</button>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-badge">IBM AI-Powered · Multi-Agent System</div>
+  <h1>Your Personal <span>AI Nutrition</span> Agent</h1>
+  <p>Personalized diet plans, real-time food tracking, and preventive health guidance — powered by IBM Langflow, IBM Orchestrate, and IBM Foundation Models.</p>
+  <div class="hero-btns">
+    <button class="btn-primary">Start My Plan</button>
+    <button class="btn-outline">View Demo</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">4</div><div class="lbl">Specialized AI Agents</div></div>
+    <div class="hero-stat"><div class="num">500+</div><div class="lbl">Food Items in RAG DB</div></div>
+    <div class="hero-stat"><div class="num">30+</div><div class="lbl">Chronic Conditions Covered</div></div>
+    <div class="hero-stat"><div class="num">Real-time</div><div class="lbl">Nutritional Feedback</div></div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<section class="section" id="agents">
+  <div class="section-title">Multi-Agent Architecture</div>
+  <div class="section-sub">Four specialized IBM AI agents work in concert to deliver personalized, evidence-based nutrition guidance.</div>
+
+  <div class="agents-grid">
+    
+    <div class="agent-card">
+      <div class="agent-icon" style="background:#e8f0fb">
+        <svg fill="#3b82d4"><path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm-7 18v-1c0-3.31 2.69-6 6-6h2c3.31 0 6 2.69 6 6v1H5z"></path></svg>
+      </div>
+      <h3>Nutrition Knowledge Agent</h3>
+      <p>Fetches and summarizes nutritional values — calories, macros, vitamins — from verified RAG data sources in real time.</p>
+      <span class="tag" style="background:#e8f0fb;color:#3b82d4">RAG · IBM Langflow</span>
+    </div>
+    
+    <div class="agent-card">
+      <div class="agent-icon" style="background:#f3f0fd">
+        <svg fill="#7c5cd8"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V7h10v2z"></path></svg>
+      </div>
+      <h3>Diet Recommendation Agent</h3>
+      <p>Creates personalized meal plans based on age, allergies, cultural background, fitness goals, and health conditions.</p>
+      <span class="tag" style="background:#f3f0fd;color:#7c5cd8">Personalization · IBM Granite</span>
+    </div>
+    
+    <div class="agent-card">
+      <div class="agent-icon" style="background:#f0faf2">
+        <svg fill="#22863a"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path></svg>
+      </div>
+      <h3>Health Advisory Agent</h3>
+      <p>Delivers preventive health suggestions and chronic disease management diets — diabetes-friendly, heart-healthy, and more.</p>
+      <span class="tag" style="background:#f0faf2;color:#22863a">Preventive · IBM WatsonX</span>
+    </div>
+    
+    <div class="agent-card">
+      <div class="agent-icon" style="background:#fffbeb">
+        <svg fill="#d97706"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"></path></svg>
+      </div>
+      <h3>Food Log &amp; Feedback Agent</h3>
+      <p>Accepts meal logs via text, image, or voice input and provides instant nutritional analysis and personalized feedback.</p>
+      <span class="tag" style="background:#fffbeb;color:#d97706">Multimodal · IBM Orchestrate</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<div class="section" style="padding-top:48px;padding-bottom:48px">
+  <div class="section-title">Agent Orchestration Flow</div>
+  <div class="section-sub">How IBM Orchestrate coordinates agents to deliver a unified response.</div>
+  <div class="flow-diagram">
+    <div class="flow-row">
+      <div class="flow-node accent">User Input<div class="flow-sub">Text / Image / Voice</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" style="border-color:#1f2328;background:#1f2328;color:#fff">IBM Orchestrate<div class="flow-sub" style="color:#adb5bd">Agent Router</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node purple">Diet Agent<div class="flow-sub">Meal Plans</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node green">Health Agent<div class="flow-sub">Preventive</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node orange">Food Log<div class="flow-sub">Analysis</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node accent">Dashboard<div class="flow-sub">Visualized Output</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+
+<section class="section" id="features">
+  <div class="section-title">Core Features</div>
+  <div class="section-sub">A complete nutrition platform for individuals, families, and health professionals.</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feat-num">Feature 01</div>
+      <h3>Personalized Diet Plans</h3>
+      <p>Meal recommendations tailored to your age, health conditions, allergies, cultural preferences, and fitness goals — updated daily by AI.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-num">Feature 02</div>
+      <h3>Food Data RAG Retrieval</h3>
+      <p>IBM Langflow pipelines fetch and summarize nutritional values — calories, macros, vitamins, and minerals — from verified food databases.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-num">Feature 03</div>
+      <h3>Diet Tracking &amp; Feedback</h3>
+      <p>Log meals via text, photo, or voice. Get instant AI-generated nutritional analysis and actionable improvement suggestions.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-num">Feature 04</div>
+      <h3>Preventive Health Focus</h3>
+      <p>Disease-specific diet plans for diabetes, hypertension, PCOS, and cardiovascular conditions, grounded in clinical nutrition guidelines.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-num">Feature 05</div>
+      <h3>Visualization Dashboard</h3>
+      <p>Interactive charts showing daily and weekly nutrient intake, deficiencies, macro splits, and goal progress at a glance.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-num">Feature 06</div>
+      <h3>Family &amp; Professional Mode</h3>
+      <p>Manage nutrition profiles for multiple family members or patients. Health professionals can monitor and adjust plans in bulk.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<section class="section" id="dashboard">
+  <div class="section-title">Visualization Dashboard</div>
+  <div class="section-sub">Daily nutrient breakdown, macro distribution, and weekly progress — all in one view.</div>
+
+  <div class="dashboard-mock">
+    <div class="dash-header">
+      <div class="dash-dot" style="background:#ff5f57"></div>
+      <div class="dash-dot" style="background:#febc2e"></div>
+      <div class="dash-dot" style="background:#28c840"></div>
+        NutriAgent Dashboard — Today, Tuesday
+    </div>
+    <div class="dash-body">
+
+      
+      <div class="dash-metric">
+        <div class="metric-label">Calories</div>
+        <div class="metric-val">1,840</div>
+        <div class="metric-sub">Goal: 2,200 kcal</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:84%;background:#3b82d4"></div>
+        </div>
+      </div>
+
+      
+      <div class="dash-metric">
+        <div class="metric-label">Protein</div>
+        <div class="metric-val">92g</div>
+        <div class="metric-sub">Goal: 120g</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:77%;background:#7c5cd8"></div>
+        </div>
+      </div>
+
+      
+      <div class="dash-metric">
+        <div class="metric-label">Carbohydrates</div>
+        <div class="metric-val">218g</div>
+        <div class="metric-sub">Goal: 275g</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:79%;background:#22863a"></div>
+        </div>
+      </div>
+
+      
+      <div class="bar-chart-section">
+        <div class="chart-title">Weekly Calorie Intake (kcal)</div>
+        <div class="bar-chart">
+          <div class="bar-col"><div class="bar" style="height:55px;background:#3b82d4;opacity:.7"></div><div class="bar-lbl">Mon</div></div>
+          <div class="bar-col"><div class="bar" style="height:70px;background:#3b82d4;opacity:.7"></div><div class="bar-lbl">Tue</div></div>
+          <div class="bar-col"><div class="bar" style="height:48px;background:#3b82d4;opacity:.7"></div><div class="bar-lbl">Wed</div></div>
+          <div class="bar-col"><div class="bar" style="height:62px;background:#3b82d4;opacity:.7"></div><div class="bar-lbl">Thu</div></div>
+          <div class="bar-col"><div class="bar" style="height:40px;background:#3b82d4;opacity:.4"></div><div class="bar-lbl">Fri</div></div>
+          <div class="bar-col"><div class="bar" style="height:30px;background:#3b82d4;opacity:.3"></div><div class="bar-lbl">Sat</div></div>
+          <div class="bar-col"><div class="bar" style="height:20px;background:#e5e7eb"></div><div class="bar-lbl">Sun</div></div>
+        </div>
+      </div>
+
+      
+      <div class="donut-section">
+        <div class="chart-title">Macro Split</div>
+        <svg width="80" height="80">
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#e5e7eb" stroke-width="14"></circle>
+          
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#3b82d4" stroke-width="14" transform="rotate(-90 40 40)"></circle>
+          
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#7c5cd8" stroke-width="14" transform="rotate(-90 40 40)"></circle>
+          
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#d97706" stroke-width="14" transform="rotate(-90 40 40)"></circle>
+        </svg>
+        <div class="donut-legend">
+          <div class="donut-legend-item"><div class="donut-dot" style="background:#3b82d4"></div>Carbs 50%</div>
+          <div class="donut-legend-item"><div class="donut-dot" style="background:#7c5cd8"></div>Protein 30%</div>
+          <div class="donut-legend-item"><div class="donut-dot" style="background:#d97706"></div>Fat 20%</div>
+        </div>
+      </div>
+
+      
+      <div class="dash-metric">
+        <div class="metric-label">Healthy Fats</div>
+        <div class="metric-val">48g</div>
+        <div class="metric-sub">Goal: 65g</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:74%;background:#d97706"></div>
+        </div>
+      </div>
+
+      
+      <div class="dash-metric">
+        <div class="metric-label">Hydration</div>
+        <div class="metric-val">1.8L</div>
+        <div class="metric-sub">Goal: 2.5L</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:72%;background:#22863a"></div>
+        </div>
+      </div>
+
+      
+      <div class="dash-metric">
+        <div class="metric-label">Dietary Fiber</div>
+        <div class="metric-val">22g</div>
+        <div class="metric-sub">Goal: 30g</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:73%;background:#7c5cd8"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<section class="section">
+  <div class="section-title">Today's Food Log</div>
+  <div class="section-sub">AI-analyzed meal entries with instant nutritional breakdown and health score.</div>
+  <div style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden">
+    <table class="meal-log-table">
+      <thead>
+        <tr>
+          <th>Meal</th>
+          <th>Food Item</th>
+          <th>Calories</th>
+          <th>Protein</th>
+          <th>Carbs</th>
+          <th>Fat</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Breakfast</td>
+          <td>Oats + Banana + Almonds</td>
+          <td>420 kcal</td>
+          <td>12g</td>
+          <td>65g</td>
+          <td>11g</td>
+          <td><span class="badge badge-green">Excellent</span></td>
+        </tr>
+        <tr>
+          <td>Lunch</td>
+          <td>Grilled Chicken + Brown Rice + Salad</td>
+          <td>680 kcal</td>
+          <td>48g</td>
+          <td>78g</td>
+          <td>14g</td>
+          <td><span class="badge badge-green">Excellent</span></td>
+        </tr>
+        <tr>
+          <td>Snack</td>
+          <td>Whole Wheat Crackers + Hummus</td>
+          <td>210 kcal</td>
+          <td>8g</td>
+          <td>28g</td>
+          <td>9g</td>
+          <td><span class="badge badge-blue">Good</span></td>
+        </tr>
+        <tr>
+          <td>Dinner</td>
+          <td>Dal Tadka + Roti + Steamed Veggies</td>
+          <td>530 kcal</td>
+          <td>24g</td>
+          <td>47g</td>
+          <td>14g</td>
+          <td><span class="badge badge-blue">Good</span></td>
+        </tr>
+        <tr>
+          <td>Late Snack</td>
+          <td>Packet Chips</td>
+          <td>180 kcal</td>
+          <td>2g</td>
+          <td>22g</td>
+          <td>9g</td>
+          <td><span class="badge badge-orange">Moderate</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<section class="section">
+  <div class="section-title">Who It's For</div>
+  <div class="section-sub">NutriAgent adapts to individuals, families, and health professionals alike.</div>
+  <div class="usecases-grid">
+    <div class="uc-card">
+      <div class="uc-tag" style="background:#e8f0fb;color:#3b82d4">Individual</div>
+      <h3>Personal Health Goals</h3>
+      <p>Weight loss, muscle gain, or energy optimization — AI designs a daily plan tailored exactly to you.</p>
+    </div>
+    <div class="uc-card">
+      <div class="uc-tag" style="background:#f3f0fd;color:#7c5cd8">Family</div>
+      <h3>Family Nutrition Manager</h3>
+      <p>Track and plan meals for all family members — kids, elderly, and those with special dietary needs.</p>
+    </div>
+    <div class="uc-card">
+      <div class="uc-tag" style="background:#f0faf2;color:#22863a">Healthcare</div>
+      <h3>Clinical Nutrition Support</h3>
+      <p>Dietitians and doctors can monitor patient dietary adherence and adjust plans based on lab results.</p>
+    </div>
+    <div class="uc-card">
+      <div class="uc-tag" style="background:#fffbeb;color:#d97706">Chronic Disease</div>
+      <h3>Disease Management</h3>
+      <p>Evidence-based diets for Type 2 Diabetes, hypertension, kidney disease, PCOS, and more.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<section class="section" id="techstack">
+  <div class="section-title">Mandatory Tech Stack</div>
+  <div class="section-sub">Built entirely on IBM's AI and orchestration platform as required.</div>
+  <div class="tech-stack">
+    <div class="tech-pill"><div class="dot" style="background:#3b82d4"></div>IBM Langflow</div>
+    <div class="tech-pill"><div class="dot" style="background:#7c5cd8"></div>IBM Orchestrate</div>
+    <div class="tech-pill"><div class="dot" style="background:#1f2328"></div>IBM WatsonX.ai</div>
+    <div class="tech-pill"><div class="dot" style="background:#22863a"></div>IBM Granite Models</div>
+    <div class="tech-pill"><div class="dot" style="background:#d97706"></div>RAG Pipeline</div>
+    <div class="tech-pill"><div class="dot" style="background:#3b82d4"></div>IBM Vector DB</div>
+    <div class="tech-pill"><div class="dot" style="background:#7c5cd8"></div>Multimodal Input</div>
+    <div class="tech-pill"><div class="dot" style="background:#22863a"></div>Food Data API</div>
+  </div>
+
+  <div style="margin-top:32px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:#1f2328">Architecture Summary</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;color:#57606a">
+      <div><strong style="color:#1f2328">Orchestration:</strong> IBM Orchestrate routes user requests to the appropriate specialist agent based on intent classification.</div>
+      <div><strong style="color:#1f2328">RAG Pipeline:</strong> IBM Langflow fetches and embeds food data into a vector store for sub-second retrieval.</div>
+      <div><strong style="color:#1f2328">Foundation Model:</strong> IBM Granite powers all natural language understanding, generation, and meal recommendation logic.</div>
+      <div><strong style="color:#1f2328">Multimodal:</strong> IBM WatsonX Vision processes food images for automatic meal logging and portion estimation.</div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <p style="margin-bottom:4px;font-weight:600;color:#1f2328">NutriAgent — AI-Powered Nutrition Platform</p>
+  <p>Built with IBM Langflow · IBM Orchestrate · IBM WatsonX · IBM Granite Models</p>
+  <p style="margin-top:8px">Made with IBM Bob</p>
+</footer>
+
+</body>
+</html>
